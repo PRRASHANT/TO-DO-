@@ -33,7 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderTask(task) {
         const li = document.createElement("li");
-        li.textContent = task.text;
+        li.setAttribute("data-id",  task.id);
+        li.innerHTML = `
+        <span> ${task.text} </span>
+        <button> delete </button>
+        `;
         todoList.appendChild(li);
     }
 
